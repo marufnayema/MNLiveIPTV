@@ -574,8 +574,10 @@ function log(type,msg){
     if(!r.ok) throw 0;
     const d=await r.json();
     addSource('channels.json',Array.isArray(d)?d:(d.channels||[]),true);
-  }catch{}
-   
+  }catch{
+    addSource('Demo Channels',demoChannels(),true);
+    toast('Demo mode — add channels.json to serve real channels');
+  }
   try{
     const r=await fetch('./playlist.m3u');
     if(!r.ok) throw 0;
@@ -586,6 +588,7 @@ function log(type,msg){
     if(!r.ok) throw 0;
     addSource('playlist2.m3u',parseM3U(await r.text()),true);
   }catch{}
+  }
 
 // ═══════════════════════════════════════════
 // M3U PARSER
